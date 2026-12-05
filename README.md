@@ -40,3 +40,8 @@ docker compose up -d
 ./mvnw test
 ./mvnw spring-boot:run
 docker compose down
+
+**Для запуска тестов:**
+1. Запустите Docker
+2. В Windows PowerShell перейдите в папку проекта 
+и введите команду ./mvnw.cmd test
