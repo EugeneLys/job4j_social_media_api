@@ -1,14 +1,22 @@
-L1 сценарий:
-Пользователь 1 делает заявку на дружбу
-Пользователь 1 подписывается на пользователя 2
-Создается заявка на дружбу и поступает пользователю 2
-Пользователь 2 принимает заявку
-Пользователь 2 подписывается на пользователя 1
-Возникает дружбы
+PlantUML
+@startuml
+actor Alice  order 1
+actor Boris  order 3
+participant Social_Media_API as API order 2
 
-ИЛИ:
-Пользователь 2 отказывается от дружбы
-Пользователь 1 остается подписанным на пользователя 2
+Alice -> Boris: заявка в друзья
+API -> API: создан FriendRequiest
+API -> API: FrendRequest is PENDING
+API --> Alice: вы подписались
+alt
+Boris --> Alice: принял заявку
+API -> API: FriendREquest is ACCEPTED
+API -> API: создана Дружба
+API --> Boris: вы подписались
+else
+Boris --> Alice: отклонил заявку
+API -> API: FriendRequest is REJECTED
+@enduml
 
 Инварианты:
 нельзя отправить заявку самому себе;
@@ -22,4 +30,5 @@ L1 сценарий:
 
 
 ![Схема](uml.png)
+
 ![Таблица](table.png)
