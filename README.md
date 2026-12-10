@@ -45,3 +45,7 @@ docker compose down
 1. Запустите Docker
 2. В Windows PowerShell перейдите в папку проекта 
 и введите команду ./mvnw.cmd test
+
+
+**Ссылка на API-контракт:**
+docs/api/openapi.yaml

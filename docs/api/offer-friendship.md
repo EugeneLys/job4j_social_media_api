@@ -70,6 +70,7 @@ Content-Type: application/json
 • 404 Not Found (OFFER_NOT_FOUND) — предложение дружбы с таким offerId не найдено. 
 • 204 No Content (INVALID_OFFER_STATUS / ALREADY_FRIENDS) — заявка уже была обработана ранее 
 (статус не PENDING) или пользователи уже друзья.
+• 409 Conflict (OFFER_FRIENDSHIP_ALREADY_REJECTED) — предложение дружбы уже отклонено.
 **side effects**	• Отправка уведомления пользователю fromUserId о том, что его заявка в друзья принята. 
 • Уменьшение счётчика непрочитанных входящих заявок у toUserId и обновление счётчиков друзей у обоих пользователей. 
 • Публикация события OfferFriendshipAccepted / FriendshipCreated в брокер сообщений 
@@ -116,7 +117,7 @@ preconditions	• Заявка с указанным offerId существуе�
 • 403 Forbidden (ACCESS_DENIED) — попытка отклонить чужую входящую заявку (actor != toUserId). 
 • 404 Not Found (OFFER_NOT_FOUND) — предложение дружбы с таким offerId не найдено. 
 • 409 Conflict (INVALID_OFFER_STATUS) — заявка уже была принята ранее.
-• 204 No content - заявка уже была отклонена ранее.
+• 204 No Content - заявка уже была отклонена ранее.
 **side effects**	• Уменьшение счётчика непрочитанных входящих заявок у toUserId. 
 • Публикация события OfferFriendshipRejected в брокер сообщений.
 

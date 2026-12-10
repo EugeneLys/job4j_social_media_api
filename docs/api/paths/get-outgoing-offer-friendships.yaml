@@ -1,0 +1,90 @@
+get:
+  summary: Получить список исходящих предложений дружбы
+  parameters:
+    - name: userId
+      in: query
+      required: true
+      description: Идентификатор пользователя-инициатора (actor / fromUserId)
+      schema:
+        type: integer
+        format: int64
+        example: 1
+    - name: status
+      in: query
+      required: false
+      description: Фильтр по статусу предложения дружбы
+      schema:
+        type: string
+        enum: [PENDING, ACCEPTED, REJECTED]
+        default: PENDING
+        example: PENDING
+    - name: page
+      in: query
+      required: false
+      description: Номер страницы
+      schema:
+        type: integer
+        default: 0
+        example: 0
+    - name: size
+      in: query
+      required: false
+      description: Размер страницы
+      schema:
+        type: integer
+        default: 20
+        example: 20
+  responses:
+    '200':
+      description: Список исходящих предложений дружбы получен
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - items
+              - total
+            properties:
+              items:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - id
+                    - fromUserId
+                    - toUserId
+                    - status
+                    - createdAt
+                  properties:
+                    id:
+                      type: integer
+                      format: int64
+                      example: 10
+                    fromUserId:
+                      type: integer
+                      format: int64
+                      example: 1
+                    toUserId:
+                      type: integer
+                      format: int64
+                      example: 2
+                    status:
+                      type: string
+                      enum: [PENDING, ACCEPTED, REJECTED]
+                      example: PENDING
+                    createdAt:
+                      type: string
+                      format: date-time
+                      example: '2026-09-22T10:15:00Z'
+              total:
+                type: integer
+                format: int64
+                example: 1
+    '400':
+      description: не передан userId или некорректно заданы параметры фильтрации/пагинации
+    '401':
+      description: пользователь не аутентифицирован
+    '403':
+      description: попытка запросить чужой список исходящих заявок
+    '404':
+      description: пользователь с таким userId не найден
