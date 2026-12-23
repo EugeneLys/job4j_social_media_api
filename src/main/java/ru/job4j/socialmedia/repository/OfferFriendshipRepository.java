@@ -1,9 +1,13 @@
 package ru.job4j.socialmedia.repository;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import ru.job4j.socialmedia.domain.OfferFriendshipEntity;
+import ru.job4j.socialmedia.domain.OfferFriendshipStatus;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -29,5 +33,18 @@ public interface OfferFriendshipRepository
             @Param("fromUserId") UUID fromUserId,
             @Param("toUserId") UUID toUserId,
             @Param("now") Instant now
+    );
+
+    Slice<OfferFriendshipEntity> findByToUserIdAndStatusOrderByCreatedAtDescIdDesc(
+            UUID toUserId,
+            OfferFriendshipStatus status,
+            Pageable pageable
+    );
+
+    // Исходящие заявки в друзья (от новых к старым)
+    Slice<OfferFriendshipEntity> findByFromUserIdAndStatusOrderByCreatedAtDescIdDesc(
+            UUID fromUserId,
+            OfferFriendshipStatus status,
+            Pageable pageable
     );
 }

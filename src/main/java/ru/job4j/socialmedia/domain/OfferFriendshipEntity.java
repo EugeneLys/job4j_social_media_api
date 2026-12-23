@@ -1,4 +1,4 @@
-package ru.job4j.socialmedia.repository;
+package ru.job4j.socialmedia.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,7 +12,6 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import ru.job4j.socialmedia.domain.OfferFriendshipStatus;
 
 import java.time.Instant;
 import java.util.UUID;

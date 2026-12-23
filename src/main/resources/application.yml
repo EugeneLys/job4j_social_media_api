@@ -1,6 +1,9 @@
 spring:
   application:
     name: social_media_api
+  jpa:
+    hibernate:
+      ddl-auto: validate
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/social_media_api}
