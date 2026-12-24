@@ -20,7 +20,7 @@ import java.util.UUID;
 @Table(name = "offer_friendships")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor(access = AccessLevel.PACKAGE)
+@AllArgsConstructor(access = AccessLevel.PUBLIC)
 public class OfferFriendshipEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
