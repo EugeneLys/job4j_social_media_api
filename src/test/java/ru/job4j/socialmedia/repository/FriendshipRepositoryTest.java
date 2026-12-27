@@ -1,5 +1,6 @@
 package ru.job4j.socialmedia.repository;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -15,13 +16,17 @@ import ru.job4j.socialmedia.domain.OfferFriendshipEntity;
 import ru.job4j.socialmedia.domain.OfferFriendshipStatus;
 
 import java.time.Instant;
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 @Testcontainers
 @ActiveProfiles("test")
+@DisplayName("Тесты FriendshipRepository")
 class FriendshipRepositoryTest {
 
     @Container
@@ -35,13 +40,21 @@ class FriendshipRepositoryTest {
     private OfferFriendshipRepository offerFriendshipRepository;
 
     @Test
+    @DisplayName("Должен возвращать записи дружбы для пользователя "
+            + "независимо от его позиции (firstUserId или secondUserId)")
     void whenFindFriendships_thenReturnsRegardlessOfCanonicalPosition() {
         Instant now = Instant.now();
 
-        // Фиксированные UUID со строгим порядком: userA < userB < userC
-        UUID userA = UUID.fromString("00000000-0000-0000-0000-000000000001");
-        UUID userB = UUID.fromString("00000000-0000-0000-0000-000000000002");
-        UUID userC = UUID.fromString("00000000-0000-0000-0000-000000000003");
+        // Генерируем 3 случайных UUID и сортируем, чтобы гарантировать userA < userB < userC
+        List<UUID> sortedIds = Stream.of(
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                UUID.randomUUID()
+        ).sorted(Comparator.comparing(UUID::toString)).toList();
+
+        UUID userA = sortedIds.get(0);
+        UUID userB = sortedIds.get(1);
+        UUID userC = sortedIds.get(2);
 
         // Создаём заявки в друзья, так как в БД есть внешний ключ fk_friendships_offer
         OfferFriendshipEntity offerAB = offerFriendshipRepository.save(

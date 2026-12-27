@@ -1,5 +1,6 @@
 package ru.job4j.socialmedia.repository;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -20,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DataJpaTest
 @Testcontainers
 @ActiveProfiles("test")
+@DisplayName("Тесты SubscriptionRepository")
 class SubscriptionRepositoryTest {
 
     @Container
@@ -30,6 +32,7 @@ class SubscriptionRepositoryTest {
     private SubscriptionRepository subscriptionRepository;
 
     @Test
+    @DisplayName("Должен разделять подписчиков и подписки пользователя с учётом направления связи")
     void whenFindFollowersAndSubscriptions_thenRespectsDirection() {
         Instant now = Instant.now();
         UUID targetUser = UUID.randomUUID();

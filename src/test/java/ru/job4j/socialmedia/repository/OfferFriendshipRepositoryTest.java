@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @ImportAutoConfiguration(LiquibaseAutoConfiguration.class)
+@DisplayName("Тесты OfferFriendshipRepository")
 class OfferFriendshipRepositoryTest extends PostgreSqlIntegrationTest {
     @Autowired
     private OfferFriendshipRepository repository;
