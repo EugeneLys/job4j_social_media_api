@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
@@ -42,6 +43,6 @@ public class FriendshipEntity {
 
     @Override
     public final int hashCode() {
-        return FriendshipEntity.class.hashCode();
+        return Objects.hash(id, createdAt);
     }
 }
